@@ -8,6 +8,7 @@ Welcome to the Portable Hermes Agent wiki! This is a comprehensive guide to gett
 - [[The Interface]] — Chat area, sidebar, menus, keyboard shortcuts
 - [[Permissions]] — Control what Hermes can do on your computer
 - [[LM Studio Guide]] — Running AI models locally on your GPU
+- [[Custom OpenAI Endpoint]] — Connecting vLLM, Ollama, or any OpenAI-compatible server
 - [[Extensions Overview]] — TTS, Music, and ComfyUI modules
   - [[TTS Server]] — Text-to-speech with 10 models and voice cloning
   - [[Music Server]] — Generate music and sound effects from text
