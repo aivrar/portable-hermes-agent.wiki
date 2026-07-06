@@ -1,6 +1,6 @@
-## Part 7: All Tools — Complete Reference
+## Part 7: All Tools — Overview
 
-Hermes has 46+ tools organized into categories. Each tool is a specific capability that Hermes can use to accomplish your requests. You don't need to remember tool names — just describe what you want and Hermes will pick the right tool.
+Portable Hermes currently exposes 96 core tools, plus extension and user-created custom tools. This page covers the most important tools and categories users ask about. You don't need to remember tool names — just describe what you want and Hermes will pick the right tool.
 
 ### Web and Search Tools
 
@@ -135,8 +135,8 @@ See Part 5 for complete details on all 10 LM Studio tools.
 
 | Tool | What It Does | Requirements |
 |------|-------------|-------------|
-| **update_hermes** | Pull latest updates from upstream | Git |
-| **check_hermes_updates** | Check if updates are available | Git |
+| **update_hermes** | Update upstream Hermes from `NousResearch/hermes-agent` while preserving Portable Hermes tools, launchers, extensions, docs, and runtime paths | Git checkout; release ZIP installs use HTTPS ZIP overlay |
+| **check_hermes_updates** | Check whether upstream Hermes updates are available | Git checkout; release ZIP installs report ZIP overlay mode |
 | **search_guide** | Search this user guide | None |
 
 ### Messaging Tools

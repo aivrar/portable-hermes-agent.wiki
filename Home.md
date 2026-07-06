@@ -13,7 +13,7 @@ Welcome to the Portable Hermes Agent wiki! This is a comprehensive guide to gett
   - [[TTS Server]] — Text-to-speech with 10 models and voice cloning
   - [[Music Server]] — Generate music and sound effects from text
   - [[ComfyUI Guide]] — Image generation with Stable Diffusion
-- [[All Tools Reference]] — Complete list of 46+ tools
+- [[All Tools Reference]] — Overview of the 96 core tools
 - [[Custom Tools]] — Build your own tools dynamically
 - [[Workflows]] — Multi-step automation pipelines
 - [[Settings Reference]] — Environment variables and configuration
@@ -25,7 +25,7 @@ Welcome to the Portable Hermes Agent wiki! This is a comprehensive guide to gett
 Hermes Agent is a portable AI assistant desktop app for Windows. It can chat, search the web, read/write files, generate images/music/speech, control local AI models, build custom tools, and automate workflows — all from a single application.
 
 **Key features:**
-- 46+ tools across 11 toolsets
+- 96 core tools across the default tool surface, plus extension and custom tools
 - GUI with dark theme, image attachment, guided mode
 - LM Studio integration for local/private AI
 - 3 extension modules (TTS, Music, ComfyUI)

@@ -12,7 +12,7 @@
 | **GGUF** | A file format for AI models that run on your computer. Like .mp3 is for music, .gguf is for AI models. |
 | **Quantization** | Compression for AI models. Q4 = very compressed (small, fast), Q8 = light compression (bigger, more accurate). Like JPEG quality settings for images. |
 | **Inference** | When the AI generates a response. "Running inference" = "the AI is thinking." |
-| **Tool** | A specific action Hermes can take — like searching the web, reading a file, or generating an image. Hermes has 46+ tools. |
+| **Tool** | A specific action Hermes can take — like searching the web, reading a file, or generating an image. Portable Hermes exposes 96 core tools, plus extension and custom tools. |
 | **Toolset** | A group of related tools. The "web" toolset includes web_search and web_extract. |
 | **Workflow** | A saved sequence of tool calls that run automatically. Like a macro or recipe. |
 | **Extension** | An add-on module that gives Hermes new abilities (TTS, Music, Image Generation). Each is a separate program that runs alongside Hermes. |
