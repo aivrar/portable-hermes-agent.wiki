@@ -4,10 +4,13 @@ See each section for specific troubleshooting guides.
 
 ## Updating
 
-- To update the Portable Hermes distribution, run `UPDATE.bat` or `hermes.bat update --backup --yes`.
-- To update the embedded upstream Hermes Agent code from inside the agent, ask Hermes to run `update_hermes`.
+- Portable Hermes has two independent update channels. See [[Keeping Portable Hermes Updated]] for the full workflow.
+- For normal maintenance, close Hermes and gateways, then run `UPDATE.bat` or `hermes.bat update --backup --yes`.
+- To check upstream without installing, ask: "Check whether upstream Hermes Agent has updates. Do not install anything yet."
+- To install newer upstream core code from inside Hermes, ask it to run `update_hermes`, then restart Hermes after success.
 - The agent updater preserves Portable Hermes launchers, custom tools, toolsets, extensions, docs, and runtime folders.
-- Fresh release ZIP installs without `.git` use an HTTPS ZIP overlay path for upstream Hermes updates.
+- Fresh release ZIP installs have no Git history, so they cannot report an exact behind count. They use an HTTPS ZIP-overlay path for upstream updates instead.
+- If an updater reports locked files, close all Hermes windows and gateways, check Task Manager for remaining Hermes or Python processes, and retry.
 
 ## Getting Help
 

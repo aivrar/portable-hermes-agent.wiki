@@ -139,6 +139,8 @@ See Part 5 for complete details on all 10 LM Studio tools.
 | **check_hermes_updates** | Check whether upstream Hermes updates are available | Git checkout; release ZIP installs report ZIP overlay mode |
 | **search_guide** | Search this user guide | None |
 
+The upstream tools are optional and separate from `UPDATE.bat`, which updates the tested Portable distribution. Check first if you only want information, and restart Hermes after a successful `update_hermes` run. See [[Keeping Portable Hermes Updated]] for the recommended sequence and exact prompts.
+
 ### Messaging Tools
 
 | Tool | What It Does | Requirements |

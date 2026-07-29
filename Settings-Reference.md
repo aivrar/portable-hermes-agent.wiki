@@ -6,11 +6,13 @@ Portable Hermes keeps user-editable settings in the extracted app folder and in 
 
 - Latest release: https://github.com/aivrar/portable-hermes-agent/releases/latest
 - Portable distribution update: `UPDATE.bat` or `hermes.bat update --backup --yes`
-- Agent-visible upstream Hermes update: ask Hermes to run `update_hermes`
+- Optional upstream Hermes check/update: ask Hermes to check first, then run `update_hermes` if wanted
 
 `UPDATE.bat` updates the tested Portable Hermes distribution from `aivrar/portable-hermes-agent`.
 
 `update_hermes` updates upstream Hermes from `NousResearch/hermes-agent` and then repairs/preserves Portable Hermes tools, launchers, docs, extension folders, and runtime paths.
+
+These are independent update channels. Run the Portable updater first; restart Hermes after a successful upstream update. See [[Keeping Portable Hermes Updated]] for cadence, exact prompts, Git-versus-ZIP behavior, and the complete recommended sequence.
 
 ## Secrets
 

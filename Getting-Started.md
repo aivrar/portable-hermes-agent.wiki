@@ -57,7 +57,7 @@ The release page also includes the PDF manual. The latest release tag is connect
 
 ### Step 1: Launch Hermes
 
-Double-click `hermes.bat` or `hermes_gui.bat` to start the application. The main window will open centered on your screen.
+Double-click `START.bat`. On first launch it prepares the portable Python environment and dependencies inside the extracted folder, then opens Hermes. Later, you can use `START.bat` again or launch `hermes_gui.bat` for the desktop GUI and `hermes.bat` for the command-line interface.
 
 You'll see:
 - A **sidebar** on the left (for conversation sessions)
@@ -184,6 +184,15 @@ To set up any key individually:
 1. Go to **File > API Key Setup**
 2. Click the **"Set up"** link next to any service
 3. Follow the step-by-step instructions
+
+### Step 4: Keep Portable Hermes Updated
+
+Portable Hermes has two independent update paths:
+
+1. **Portable distribution update:** close Hermes and run `UPDATE.bat`. This is the normal maintenance path and updates the tested Portable distribution from `aivrar/portable-hermes-agent`.
+2. **Optional upstream Hermes update:** start Hermes, ask it to check for upstream updates, and choose whether to install newer core code from `NousResearch/hermes-agent`. Restart Hermes after a successful upstream update.
+
+You do not need to update every day. Use the Portable updater for releases, fixes, and security notices; check upstream weekly if you want newer features. See [[Keeping Portable Hermes Updated]] for the commands, recommended order, release-ZIP behavior, backups, and troubleshooting.
 
 ---
 
