@@ -21,6 +21,16 @@ If you see this message, this is expected when updating an install made with v1.
 
 The old updater installed the new launchers and stopped. Double-click `UPDATE.bat` again. The second run finishes the update, and it asks before it upgrades the portable Python. See "Coming from v1.4.18 or Older" in [[Keeping Portable Hermes Updated]].
 
+### A download fails during setup or an update
+
+From v1.5.1, setup and the updaters try a failed download again by themselves (up to 4 attempts, a few seconds apart). You may see lines like:
+
+> download failed (...); trying again (2 of 4) ...
+
+That is normal on a shaky connection; let it continue. A partly downloaded file is never used.
+
+If it ends with "gave up after 4 attempts" and an error such as "Failed to download Python. Check your internet connection." or "Could not download Tkinter.", nothing is broken: check your internet connection, proxy or firewall, then run `START.bat` (or `UPDATE.bat`) again. It continues from where it stopped. In v1.5.0 and older a single dropped connection ends setup with the same error; running it again is the fix there too.
+
 ### Hermes says an update or Python upgrade was interrupted
 
 If a window was closed or the PC lost power during an update, Hermes settles it the next time you start, before Hermes itself runs. What you may see:
