@@ -91,11 +91,11 @@ Restart Hermes (close and reopen the GUI or CLI) after a core update. The runnin
 
 ## Coming from v1.4.18 or Older
 
-Installs made with v1.4.18 or older update in two runs and one extra step.
+Installs made with v1.4.18 or older update in two runs.
 
-**Before you start:** if you put your own files in the `tools\custom` folder by hand, copy them somewhere else first. The old v1.4.18 updater deletes them during the first run. Tools you created through the tool maker are stored in your Hermes home, not in that folder, and are not affected.
+**Files in `tools\custom`:** since v1.6.0 the old updater no longer touches the `tools` folder, so files you placed in `tools\custom` by hand stay where they are. (Before v1.6.0 was published, the old updater deleted them during the first run.) A copy somewhere else before a big update is still a sensible habit. Tools you created through the tool maker are stored in your Hermes home, not in that folder, and were never affected.
 
-1. **First run of `UPDATE.bat`.** The old updater installs the new launchers and then shows this message: "Portable Hermes: the previous updater has installed the new launchers. Run UPDATE.bat once more." This is expected, not an error.
+1. **First run of `UPDATE.bat`.** The old updater installs the new launchers, finishes with its usual "Update complete", and then shows this message: "Portable Hermes: the previous updater has installed the new launchers. Run UPDATE.bat once more." This is expected, not an error. Hermes still starts at this point, with the line "NOTE: the update is not finished. Run UPDATE.bat once more." until you do.
 2. **Second run of `UPDATE.bat`.** This run finishes the update. The newest Hermes core needs Python 3.14, and these installs have Python 3.13, so the core step explains what will happen and asks `Upgrade the portable Python to 3.14.9 now? [y/N]`.
 
 If you answer `y`:
@@ -168,6 +168,10 @@ A failed update puts the previous files back. An interrupted one is finished or 
 
 **I run Portable Hermes from a Git clone. Does this apply?**
 
-No. Both updaters refuse to rewrite a Git clone. Update it with `git pull`.
+Partly. Since v1.6.0 the repository contains only Portable Hermes itself, and `START.bat` downloads the Hermes core into a clone just as it does for the release ZIP. In a clone:
+
+- Update Portable Hermes itself with `git pull`. Step 1 of `UPDATE.bat` only reminds you of that.
+- Step 2 of `UPDATE.bat` (the Hermes core) works exactly as described above.
+- Never run `git clean -x` (for example `git clean -fdx`) in a clone you use. The installed core, the portable Python and your own files (`.env`, `workspace\`, `workflows\`, `extensions\`, `tools\custom`) live in that folder as files git ignores, and that command deletes them.
 
 If an update reports a locked file, close all Hermes processes and gateways, then retry. See [[Troubleshooting]] for more help.

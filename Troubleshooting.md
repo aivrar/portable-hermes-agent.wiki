@@ -9,9 +9,17 @@ See each section for specific troubleshooting guides.
 - To check the core without installing, ask: "Check whether upstream Hermes Agent has updates. Do not install anything yet."
 - To install a newer Hermes core from inside Hermes, ask it to run `update_hermes`, then restart Hermes after success.
 - Neither updater touches `.env`, `cli-config.yaml`, your Hermes home (settings, sessions, custom tools), `extensions\`, `workflows\` or `workspace\`. If you edited a file that an update replaces, your copy is kept under `.portable\kept\`.
-- If an updater says "this install is a git checkout", you are running from a developer Git clone. The portable updaters do not rewrite Git clones; update with `git pull`.
+- If step 1 of `UPDATE.bat` says "git checkout: update the wrapper with git pull", you are running from a Git clone. Update Portable Hermes itself with `git pull`; the Hermes core step of `UPDATE.bat` works as usual.
 - If an updater says "could not reach GitHub", check your internet connection or proxy. Nothing was changed.
 - If an updater reports locked files, close all Hermes windows and gateways, check Task Manager for remaining Hermes or Python processes, and retry.
+
+### "This folder is GitHub's source download of Portable Hermes"
+
+You downloaded "Source code (zip)" from a release page, or used the green "Code > Download ZIP" button. Those automatic downloads do not contain the portable tools, so they cannot be installed. Nothing was installed or changed. Open the [latest release](https://github.com/aivrar/portable-hermes-agent/releases/latest), download `portable-hermes-agent-vX.Y.Z.zip` from the Assets list, extract it into a new folder and run `START.bat` there.
+
+### "NOTE: the update is not finished. Run UPDATE.bat once more."
+
+This appears when you start Hermes in a folder that came from v1.4.18 or older after the first of its two update runs. Hermes still works. Close it and run `UPDATE.bat` again to finish the update. If the message is followed by "Hermes was not started: its core is incomplete until UPDATE.bat has run once more", do the same; your settings and data are kept.
 
 ### UPDATE.bat says to run it once more
 

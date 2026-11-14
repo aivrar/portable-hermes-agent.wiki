@@ -49,7 +49,7 @@ You type a message in plain English, and Hermes figures out what tools to use, i
 ### Step 0: Download and Unzip
 
 1. Open the [latest Portable Hermes Agent release](https://github.com/aivrar/portable-hermes-agent/releases/latest)
-2. Download `portable-hermes-agent-*.zip` (not GitHub's automatic source archive)
+2. Download `portable-hermes-agent-*.zip` from the Assets list. Do not use "Source code (zip)" or the green "Code > Download ZIP" button on the repository page: those downloads lack the portable tools. If you used one by mistake, `START.bat` tells you so and changes nothing; download the release ZIP instead.
 3. Extract the ZIP to a normal folder with a short path, such as `C:\PortableHermes`. Avoid `C:\Program Files`. The folder path must not contain `!`, `%` or `^`; the launchers refuse to start from such a folder.
 4. Keep the extracted folder together; do not move individual files out of it
 
