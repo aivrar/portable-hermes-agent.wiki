@@ -29,7 +29,7 @@ Say: "Create a tool that counts words, sentences, and paragraphs in text"
 
 ### Managing Custom Tools
 
-- Custom tools persist across sessions (saved in `tools/custom/`)
+- Custom tools persist across sessions and updates (saved in the `custom_tools` folder of your Hermes home, normally `%USERPROFILE%\.hermes\custom_tools`)
 - Say "List my custom tools" to see what you've created
 - Say "Delete the [tool_name] tool" to remove one
 - Custom tools reload automatically when Hermes restarts

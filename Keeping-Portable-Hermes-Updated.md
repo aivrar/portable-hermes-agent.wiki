@@ -1,30 +1,28 @@
 # Keeping Portable Hermes Updated
 
-Portable Hermes includes a tested snapshot of Hermes Agent. The upstream [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) project changes frequently—sometimes daily—but you decide when to adopt those changes.
+Portable Hermes is made of **two parts that update separately**:
 
-There are **two independent update channels**:
+- **The portable wrapper** is everything that makes Hermes portable on Windows: the launchers (`START.bat`, `UPDATE.bat`, `hermes.bat`, `hermes_gui.bat`), the desktop GUI, the portable tools and skills, and the installer and updater.
+- **The Hermes core** is the agent itself, from the upstream [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) project. It changes frequently, sometimes daily, but you decide when to adopt those changes.
+
+The release ZIP you download contains only the wrapper. It does not contain a copy of Hermes Agent. The first start downloads the latest Hermes core, so a new install starts on the newest core. (If the newest core cannot run in the portable runtime, setup falls back to the last upstream version this release has verified.) After that, you decide when to update each part.
 
 | Update channel | Source | What it updates | Best use |
 |---|---|---|---|
-| **Portable Hermes distribution** | `aivrar/portable-hermes-agent` | Windows launchers, integrations, portable tools, dependencies, and the Hermes version tested with this distribution | Normal maintenance; recommended for everyone |
-| **Upstream Hermes Agent** | `NousResearch/hermes-agent` | Newer core Hermes Agent code, while restoring the Portable Hermes integration files afterward | Optional access to the newest upstream features and fixes |
+| **Portable wrapper** | `aivrar/portable-hermes-agent` releases | Launchers, desktop GUI, portable tools and skills, the installer and updater | Normal maintenance; recommended for everyone |
+| **Hermes core** | `NousResearch/hermes-agent` (latest `main`) | The agent itself | Optional access to the newest upstream features and fixes |
 
-Running one updater does not automatically run the other.
+`UPDATE.bat` runs both in order: the wrapper step first, then a question about the core. The two channels are independent. Updating the wrapper does not move your core back to an older version, and you can skip the core step whenever you like.
 
 ## Recommended Update Sequence
 
-For the clearest and safest result:
-
 1. Finish or save any active Hermes work.
 2. Close Hermes windows and any running Hermes gateways.
-3. Run `UPDATE.bat` from the extracted Portable Hermes folder.
-4. Start Hermes again.
-5. If you want newer upstream changes, ask Hermes to check first and then update.
-6. Restart Hermes after a successful upstream update.
+3. Double-click `UPDATE.bat` in the Portable Hermes folder.
+4. Step 1 updates the portable wrapper. Step 2 shows how far behind upstream your core is and asks `Update the Hermes core now? [y/N]`. Answer `y` to update the core, or press Enter to leave it as it is. If your core is already current, step 2 says so and does not ask.
+5. Start Hermes again. Always restart Hermes after a core update.
 
-This order establishes the current Portable-tested baseline first, then optionally advances the upstream core.
-
-## 1. Update the Portable Distribution
+## 1. Update the Portable Wrapper
 
 Close Hermes and double-click:
 
@@ -32,94 +30,144 @@ Close Hermes and double-click:
 UPDATE.bat
 ```
 
-The equivalent command is:
+`hermes.bat update` does the same thing and accepts the same options.
 
-```batch
-hermes.bat update --backup --yes
-```
+### What this step does
 
-### What this updater does
+- Downloads the latest release from `aivrar/portable-hermes-agent`
+- Checks every file against the release's manifest
+- Replaces only wrapper files (launchers, GUI, portable tools and skills, installer and updater)
+- Checks the result, and rolls everything back if a step fails
 
-- Updates from `aivrar/portable-hermes-agent`
-- Creates pre-update backups when `--backup` is used (`UPDATE.bat` uses the safe update path)
-- Updates the Portable launchers, integrations, dependencies, UI assets, and tested Hermes source baseline
-- Preserves local runtime data such as `.hermes/`, `.hermes/custom_tools/`, `.hermes/extensions/`, `extensions/`, and `python_embedded/`
-- Validates the updated installation and tells you if a locked file or another problem needs attention
+It never touches the Hermes core or your own data.
 
-It works with both Git checkouts and downloaded release ZIPs. A Git checkout updates through Git. A release ZIP downloads the latest Portable repository archive and overlays it while keeping the protected runtime folders.
+### Options
+
+| Command | What it does |
+|---|---|
+| `UPDATE.bat` | Wrapper update, then asks about the core |
+| `UPDATE.bat --core` | Wrapper update, then core update without asking |
+| `UPDATE.bat --no-core` | Wrapper update only |
+| `UPDATE.bat --yes` | Never asks (wrapper only unless `--core` is given) |
+| `UPDATE.bat --yes --core` | Wrapper and core without asking, including the Python upgrade described below if the core needs it |
 
 ### When to run it
 
 - When a new Portable Hermes release is announced
-- When a fix or security update is published
-- When a maintainer asks you to update before troubleshooting
-- Every one or two weeks as a simple routine, if you want to stay current
+- When a fix or security notice is published
+- Every week or two as a simple routine, if you want to stay current
 
 You do not need to run it every day.
 
-## 2. Check or Update Upstream Hermes Agent
+## 2. Update the Hermes Core
 
-This optional updater runs from inside Hermes and uses the agent tools `check_hermes_updates` and `update_hermes`.
+You can update the core in three ways:
+
+- Answer `y` to the core question at the end of `UPDATE.bat`
+- Run `UPDATE.bat --core` to do the wrapper step and the core step without being asked
+- Ask Hermes in the chat, which uses the agent tools `check_hermes_updates` and `update_hermes`
 
 To check without installing anything, ask:
 
 > Check whether upstream Hermes Agent has updates. Do not install anything yet.
 
+`check_hermes_updates` reports how many upstream commits behind your core is, and whether a newer Portable Hermes release has been published. It changes nothing.
+
 If you want the update, ask:
 
-> Update upstream Hermes Agent while preserving Portable Hermes. When finished, tell me whether I should restart.
+> Update upstream Hermes Agent. When finished, tell me whether I should restart.
 
-Hermes can inspect the situation, explain how far behind it is when Git history is available, perform the update, restore the Portable-specific integration files, and report the result.
+### How a core update protects your install
 
-### Git checkout versus release ZIP
+- The new core is downloaded into a staging folder (`.portable`) inside the Portable Hermes folder, its packages are installed, and it is tested in a separate process **before** any file is replaced.
+- Files are then replaced and tested again. If anything fails, every file goes back to how it was, and changed Python packages are put back to their previous versions and checked.
+- If the update is interrupted (window closed, power lost), the next start of Hermes settles it before Hermes itself runs: it is undone, or finished if it had already been committed.
+- If the Python packages cannot all be put back (for example a file is in use), the update tells you, and running `UPDATE.bat` again finishes the job.
+- If you edited a file that an update would replace, the update copies your version to a dated folder under `.portable\kept\` first.
 
-- **Git checkout:** the checker can fetch upstream metadata and report the exact ahead/behind count. The updater creates a backup branch by default, temporarily protects local changes, updates the core, and restores the Portable-specific files.
-- **Downloaded release ZIP:** there is no `.git` history, so the checker cannot calculate an exact commit count. It reports ZIP-overlay mode instead. The updater can still download the latest upstream source archive, overlay it, and preserve the protected Portable paths.
+### Restart after a core update
 
-The ZIP message does not mean the updater is broken; it only means exact Git history is unavailable in that installation.
+Restart Hermes (close and reopen the GUI or CLI) after a core update. The running Python process already loaded the old code, so a restart is what activates the new one.
 
-### Restart after an upstream update
+## Coming from v1.4.18 or Older
 
-Restart Hermes after a successful upstream update. The currently running Python process already loaded the old modules, so a restart is what activates the newly installed code throughout the application.
+Installs made with v1.4.18 or older update in two runs and one extra step.
 
-The upstream updater updates source code; it is not a replacement for the Portable updater's full dependency installation, UI build, validation, and distribution maintenance.
+**Before you start:** if you put your own files in the `tools\custom` folder by hand, copy them somewhere else first. The old v1.4.18 updater deletes them during the first run. Tools you created through the tool maker are stored in your Hermes home, not in that folder, and are not affected.
+
+1. **First run of `UPDATE.bat`.** The old updater installs the new launchers and then shows this message: "Portable Hermes: the previous updater has installed the new launchers. Run UPDATE.bat once more." This is expected, not an error.
+2. **Second run of `UPDATE.bat`.** This run finishes the update. The newest Hermes core needs Python 3.14, and these installs have Python 3.13, so the core step explains what will happen and asks `Upgrade the portable Python to 3.14.9 now? [y/N]`.
+
+If you answer `y`:
+
+- `python_embedded` is renamed to `python_embedded.old-<version>`. The old folder is kept, not deleted.
+- Python 3.14 and Tcl/Tk are downloaded (about 18 MB) and the packages Hermes needs are installed (typically 150 to 300 MB). This usually takes 5 to 15 minutes. Close Hermes first.
+- The newest core is then installed and tested.
+- If the new core cannot be installed, the upgrade is undone: the old Python folder is renamed back and your core stays as it was.
+- If the window is closed or the PC loses power during the upgrade, the next start of Hermes finishes it or undoes it first, without asking again.
+- Once Hermes works for you, delete the `python_embedded.old-<version>` folder yourself. The updater never deletes it.
+
+If you answer `N`, nothing changes. Run `UPDATE.bat --core` when you are ready. `UPDATE.bat --yes --core` upgrades without asking.
+
+The first core update of an install made with v1.4.18 or older has no record of the previous core's files, so it keeps a copy of every file it replaces or removes under `.portable\kept\` and tells you how many files that is, where they are and how large the folder is. Delete that folder once Hermes works.
+
+If you ask Hermes in the chat to update the core and the new core needs a newer Python than your folder has, `update_hermes` changes nothing. It tells you to close Hermes and run `UPDATE.bat --core`, because the Python upgrade cannot be done from inside a running Hermes.
+
+## What Updates Never Touch
+
+Neither updater changes:
+
+- `.env` and `cli-config.yaml`
+- Your Hermes home (normally `%USERPROFILE%\.hermes`: settings, sessions, custom tools, LM Studio settings, language and other GUI preferences)
+- `extensions\`, `node_modules\`, `workflows\` and `workspace\`
+- Desktop apps you built in `apps\desktop\release\`
+
+`python_embedded\` changes only when a core update installs the packages that core needs, and in the Python upgrade above, which keeps the old folder.
 
 ## How Often Should I Check?
 
 | Your preference | Suggested routine |
 |---|---|
-| **Stable and low-maintenance** | Run `UPDATE.bat` for announced Portable releases, fixes, and security notices |
-| **Normally current** | Run `UPDATE.bat` every one or two weeks; check upstream about weekly |
-| **Newest upstream changes** | Check upstream whenever you like, even daily; install only when you are ready to restart and verify your workflows |
+| **Stable and low-maintenance** | Run `UPDATE.bat` when a release, fix or security notice is published. Answer `N` to the core question if you want to leave the core alone. |
+| **Normally current** | Run `UPDATE.bat` every week or two |
+| **Newest upstream changes** | Ask Hermes to check the core whenever you like, even daily; install when you are ready to restart and verify your workflows |
 
-Upstream may change daily, but that does not make your installed snapshot immediately obsolete or unsafe. The Portable release is meant to remain usable as shipped.
+Most users do not need daily updates.
 
 ## What Happens If I Run the Portable Updater Later?
 
-The Portable updater installs the Hermes source baseline tested with the current Portable distribution. If you had previously moved the core to a newer upstream version, a later Portable update may return those source files to that tested baseline.
+Nothing is moved back. The wrapper update replaces only wrapper files, and it does not reset the Hermes core to an older "tested" version. If you moved the core to a newer upstream version earlier, a later `UPDATE.bat` leaves it at that version. The core changes only when you answer `y` to the core question, run `UPDATE.bat --core`, or ask Hermes to update it.
 
-That is intentional. If you prefer the newest upstream code, finish the Portable update, start Hermes, check upstream again, install the optional upstream update, and restart.
+`hermes.bat update` runs the Portable Hermes updater described on this page, not upstream's own updater. If something else replaces or removes a portable file (for example upstream's own `hermes update`), every launch quietly restores it.
 
 ## Quick Answers
 
-**Do I have to use both updaters?**
+**Do I have to update both parts?**
 
-No. The Portable updater is the normal maintenance path. The upstream updater is optional.
+No. `UPDATE.bat` always does the wrapper step, and the core step is optional. Answer `N` to the core question, or run `UPDATE.bat --no-core`.
 
-**Can I check upstream without changing files?**
+**Can I check the core without changing files?**
 
 Yes. Ask Hermes to check and explicitly say not to install anything yet.
 
 **Can I update while Hermes is open?**
 
-Run the upstream updater from one active Hermes session, but close other Hermes windows and gateways first. Run `UPDATE.bat` after closing Hermes completely.
+Close Hermes and any gateways before you run `UPDATE.bat`. You can also ask Hermes in the chat to update the core, then restart Hermes when it finishes.
 
 **Will an update erase my settings or custom tools?**
 
-Both update paths are designed to preserve the documented Portable runtime folders and integration files. Keeping a separate backup of irreplaceable personal data is still good practice.
+No. Neither updater touches the folders and files listed under "What Updates Never Touch". If you edited a file that ships with Portable Hermes or with the core, an update replaces it and keeps your copy under `.portable\kept\`. Keeping a separate backup of irreplaceable personal data is still good practice.
 
-**Which updater should I run first?**
+**What if an update fails or is interrupted?**
 
-Run the Portable updater first, then optionally check and install upstream Hermes changes.
+A failed update puts the previous files back. An interrupted one is finished or undone the next time you start Hermes, before Hermes itself runs. Updates can still fail, for example when a file is locked or the internet connection drops. In that case the previous files are put back, and you can run `UPDATE.bat` again.
+
+**Which should I run first?**
+
+`UPDATE.bat` handles the order for you: wrapper first, then the optional core step.
+
+**I run Portable Hermes from a Git clone. Does this apply?**
+
+No. Both updaters refuse to rewrite a Git clone. Update it with `git pull`.
 
 If an update reports a locked file, close all Hermes processes and gateways, then retry. See [[Troubleshooting]] for more help.

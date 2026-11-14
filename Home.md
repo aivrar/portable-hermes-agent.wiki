@@ -34,6 +34,6 @@ Hermes Agent is a portable AI assistant desktop app for Windows. It can chat, se
 - Guided mode — works even without an AI model connected
 - No install, no Docker, no admin rights
 
-**Getting started takes 2 minutes** — see [[Getting Started]].
+**Connecting a cloud AI model takes about 2 minutes.** The first start also downloads Hermes Agent, so you need an internet connection. See [[Getting Started]].
 
 Based on [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) (MIT License).

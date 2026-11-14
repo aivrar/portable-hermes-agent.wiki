@@ -30,7 +30,7 @@ You type a message in plain English, and Hermes figures out what tools to use, i
 
 **Minimum requirements:**
 - Windows 10 or 11
-- Internet connection (for cloud AI models)
+- Internet connection (for the first-start download and for cloud AI models)
 - A free OpenRouter API key (takes 2 minutes to get)
 
 **For local AI models (optional):**
@@ -49,15 +49,25 @@ You type a message in plain English, and Hermes figures out what tools to use, i
 ### Step 0: Download and Unzip
 
 1. Open the [latest Portable Hermes Agent release](https://github.com/aivrar/portable-hermes-agent/releases/latest)
-2. Download `portable-hermes-agent-*.zip`
-3. Extract the ZIP to a normal folder such as `C:\PortableHermes`
+2. Download `portable-hermes-agent-*.zip` (not GitHub's automatic source archive)
+3. Extract the ZIP to a normal folder with a short path, such as `C:\PortableHermes`. Avoid `C:\Program Files`. The folder path must not contain `!`, `%` or `^`; the launchers refuse to start from such a folder.
 4. Keep the extracted folder together; do not move individual files out of it
 
-The release page also includes the PDF manual. The latest release tag is connected to the exact commit used to build the ZIP asset.
+The ZIP is small because it contains only Portable Hermes itself: the launchers, the desktop GUI, and the portable tools and skills. It does not contain a copy of Hermes Agent. The first start downloads the latest Hermes Agent for you (see Step 1), so you need an internet connection the first time you start.
+
+The release page also includes the PDF manual. Its setup and update chapters describe older releases; this wiki and the `README.md` in the folder describe the current flow. The latest release tag is connected to the exact commit used to build the ZIP asset.
 
 ### Step 1: Launch Hermes
 
-Double-click `START.bat`. On first launch it prepares the portable Python environment and dependencies inside the extracted folder, then opens Hermes. Later, you can use `START.bat` again or launch `hermes_gui.bat` for the desktop GUI and `hermes.bat` for the command-line interface.
+Double-click `START.bat`. On first launch it runs the portable setup automatically. Setup downloads the following into the extracted folder only:
+
+- Embedded Python 3.14
+- The latest Hermes Agent from [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
+- The exact package versions that Hermes Agent pins (hash-checked), and the LM Studio SDK
+
+You need an internet connection for this, but no admin rights. Before it finishes, setup checks that Hermes Agent loads, that the portable tools are offered in the CLI and the GUI, and that the GUI modules import. When setup finishes, Hermes opens the desktop GUI. If setup is interrupted, for example because the window was closed or the network dropped, the next launch runs it again.
+
+Later, you can use `START.bat` again or launch `hermes_gui.bat` for the desktop GUI and `hermes.bat` for the command-line interface.
 
 You'll see:
 - A **sidebar** on the left (for conversation sessions)
@@ -187,12 +197,14 @@ To set up any key individually:
 
 ### Step 4: Keep Portable Hermes Updated
 
-Portable Hermes has two independent update paths:
+Portable Hermes has two parts that update separately:
 
-1. **Portable distribution update:** close Hermes and run `UPDATE.bat`. This is the normal maintenance path and updates the tested Portable distribution from `aivrar/portable-hermes-agent`.
-2. **Optional upstream Hermes update:** start Hermes, ask it to check for upstream updates, and choose whether to install newer core code from `NousResearch/hermes-agent`. Restart Hermes after a successful upstream update.
+1. **Portable wrapper:** the launchers, desktop GUI, portable tools and skills. Close Hermes and run `UPDATE.bat`. It downloads the latest release from `aivrar/portable-hermes-agent`. This is the normal maintenance path.
+2. **Hermes core:** the agent itself, from `NousResearch/hermes-agent`. After the wrapper step, `UPDATE.bat` shows how far behind your core is and asks `Update the Hermes core now? [y/N]`. You can also run `UPDATE.bat --core`, or ask Hermes in the chat to check for upstream updates and then install them. Restart Hermes after a core update.
 
-You do not need to update every day. Use the Portable updater for releases, fixes, and security notices; check upstream weekly if you want newer features. See [[Keeping Portable Hermes Updated]] for the commands, recommended order, release-ZIP behavior, backups, and troubleshooting.
+The two parts are independent: running `UPDATE.bat` does not move your core back to an older version.
+
+You do not need to update every day. Run `UPDATE.bat` when a release, fix, or security notice is published, or every week or two. See [[Keeping Portable Hermes Updated]] for the commands, the recommended order, what to do if you are coming from v1.4.18 or older, what updates never touch, and troubleshooting.
 
 ---
 

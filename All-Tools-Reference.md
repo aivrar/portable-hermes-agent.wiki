@@ -135,11 +135,11 @@ See Part 5 for complete details on all 10 LM Studio tools.
 
 | Tool | What It Does | Requirements |
 |------|-------------|-------------|
-| **update_hermes** | Update upstream Hermes from `NousResearch/hermes-agent` while preserving Portable Hermes tools, launchers, extensions, docs, and runtime paths | Git checkout; release ZIP installs use HTTPS ZIP overlay |
-| **check_hermes_updates** | Check whether upstream Hermes updates are available | Git checkout; release ZIP installs report ZIP overlay mode |
+| **update_hermes** | Update the Hermes core from `NousResearch/hermes-agent`: downloads it, installs its packages, tests it, then swaps it in, and rolls back automatically if anything fails. Portable tools, the GUI and your data are kept | Internet connection; restart Hermes afterwards; not for Git checkouts (update those with Git) |
+| **check_hermes_updates** | Check how many upstream commits behind your Hermes core is, and whether a newer Portable Hermes release has been published. Changes nothing | Internet connection |
 | **search_guide** | Search this user guide | None |
 
-The upstream tools are optional and separate from `UPDATE.bat`, which updates the tested Portable distribution. Check first if you only want information, and restart Hermes after a successful `update_hermes` run. See [[Keeping Portable Hermes Updated]] for the recommended sequence and exact prompts.
+These tools work on the Hermes core only and are optional. The portable wrapper (launchers, desktop GUI, portable tools and skills) is updated by `UPDATE.bat`, which also offers the core step. If `check_hermes_updates` reports a newer Portable Hermes release, close Hermes and run `UPDATE.bat`. Check first if you only want information, and restart Hermes after a successful `update_hermes` run. If the new core needs a newer portable Python, `update_hermes` changes nothing and tells you to close Hermes and run `UPDATE.bat --core`, because the Python upgrade cannot be done from inside a running Hermes. See [[Keeping Portable Hermes Updated]] for the recommended sequence and exact prompts.
 
 ### Messaging Tools
 

@@ -5,14 +5,15 @@ Portable Hermes keeps user-editable settings in the extracted app folder and in 
 ## Release and Update Paths
 
 - Latest release: https://github.com/aivrar/portable-hermes-agent/releases/latest
-- Portable distribution update: `UPDATE.bat` or `hermes.bat update --backup --yes`
-- Optional upstream Hermes check/update: ask Hermes to check first, then run `update_hermes` if wanted
+- Update Portable Hermes: `UPDATE.bat` (or `hermes.bat update`). It updates the portable wrapper first, then asks whether to update the Hermes core.
+- Update options: `UPDATE.bat --core` (wrapper, then core, without asking), `UPDATE.bat --no-core` (wrapper only), `UPDATE.bat --yes` (never asks; wrapper only unless `--core` is given)
+- Optional Hermes core check/update from the chat: ask Hermes to check first, then run `update_hermes` if wanted
 
-`UPDATE.bat` updates the tested Portable Hermes distribution from `aivrar/portable-hermes-agent`.
+`UPDATE.bat` step 1 updates the portable wrapper (launchers, desktop GUI, portable tools and skills, installer and updater) from `aivrar/portable-hermes-agent` releases.
 
-`update_hermes` updates upstream Hermes from `NousResearch/hermes-agent` and then repairs/preserves Portable Hermes tools, launchers, docs, extension folders, and runtime paths.
+`UPDATE.bat` step 2, `UPDATE.bat --core` and `update_hermes` update the Hermes core (the agent itself) from `NousResearch/hermes-agent`. The new core is installed and tested in a staging folder before any file is replaced, and the previous core stays if anything fails.
 
-These are independent update channels. Run the Portable updater first; restart Hermes after a successful upstream update. See [[Keeping Portable Hermes Updated]] for cadence, exact prompts, Git-versus-ZIP behavior, and the complete recommended sequence.
+These are independent update channels. Updating the wrapper does not move the core back to an older version. Restart Hermes after a core update. See [[Keeping Portable Hermes Updated]] for cadence, exact prompts, how to update from v1.4.18 or older, and the complete recommended sequence.
 
 ## Secrets
 
@@ -46,10 +47,13 @@ Store API keys and tokens in `.env`.
 
 ## What Is Preserved During Updates
 
-- `.hermes/`
-- `.hermes/custom_tools/`
-- `.hermes/extensions/`
-- `extensions/`
-- `python_embedded/`
-- Portable launchers such as `START.bat`, `UPDATE.bat`, and `hermes.bat`
-- Portable Hermes guide/docs and custom tool files
+Neither updater changes these:
+
+- `.env` and `cli-config.yaml`
+- Your Hermes home (normally `%USERPROFILE%\.hermes`: settings, sessions, custom tools, LM Studio settings, language and other GUI preferences)
+- `extensions\`, `node_modules\`, `workflows\` and `workspace\`
+- Desktop apps you built in `apps\desktop\release\`
+
+`python_embedded\` changes only when a core update installs the packages that core needs, and in the Python upgrade for installs from v1.4.18 or older, which keeps the old folder as `python_embedded.old-<version>`.
+
+The wrapper update does replace the launchers (`START.bat`, `UPDATE.bat`, `hermes.bat`, `hermes_gui.bat`), the GUI and the portable tools. If you edited a file that an update would replace, your copy is kept first under `.portable\kept\`.
