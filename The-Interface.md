@@ -6,6 +6,21 @@
 
 This is the main workspace. You type messages at the bottom and Hermes responds above.
 
+**While Hermes works (v1.6.5 and newer):** every reply starts with a small line that shows what is happening, with a running clock:
+
+| The line says | Meaning |
+|---|---|
+| `Waiting for the model... 0:42` | The model is reading your message and has not answered yet. The first message of a chat takes longest, because the model first reads Hermes's instructions and tools. |
+| `Thinking... 0:08 ...` | The model is reasoning. The last words of its thinking follow the clock. |
+| `Running gpu_info... 0:03` | Hermes is running a tool. |
+| `Thought for 4 s · waited 45 s` | The reply is done; this is how long it took. |
+
+Click the line to open the model's thinking above the answer. It streams in live while the model works. Click again to close it; closed, the line itself keeps moving. Hermes remembers whether you like it open or closed. **View > Show Thinking** turns the thinking text off (the waiting line stays). A quick reply without thinking shows no line.
+
+![A reply with its thinking opened](images/thinking.png)
+
+While a reply is being written, the chat follows it. Scroll up and it stays where you put it.
+
 **Sending messages:**
 - Type your message and press **Enter** to send
 - Press **Shift+Enter** to add a new line without sending

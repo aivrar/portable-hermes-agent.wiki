@@ -53,6 +53,18 @@ Hermes needs a model loaded with at least 64,000 tokens of context. Up to v1.6.1
 
 If you loaded the model in LM Studio itself, reload it there with a context length of 64,000 or more.
 
+### The first message of a chat takes a minute or more
+
+That is normal with a local model: before it can answer, the model reads Hermes's instructions and the list of tools (tens of thousands of tokens). The reply shows `Waiting for the model...` with a running clock while this happens. Later messages in the same chat are much faster. If every message is slow, the model probably does not fit on your graphics card: see the note next to the GPU box in the LM Studio panel and try **All GPUs (largest first)** or a smaller context window.
+
+### "This model may not fit on this card with this context"
+
+An estimate shown next to the GPU box (v1.6.5 and newer). Loading is still allowed, but a model that barely fits or spills over can take several minutes to load and answers slowly. Choose **All GPUs (largest first)**, a smaller context window (not below 64,000), or a smaller model.
+
+### "... did not pass Portable Hermes's checks ... Please report it"
+
+Shown after an install or a core update (v1.6.4 and newer). Before a new Hermes core is accepted, Portable Hermes tests it, including creating, reopening and deleting a chat in a throwaway folder. A core that fails is not installed: an update keeps the core you had, and a first install uses the last core this project has verified. Your install keeps working. Please report it at [Issues](https://github.com/aivrar/portable-hermes-agent/issues) with the lines the updater printed, so the wrapper can be fixed for the new core.
+
 ### "A reply is still running. Press Stop first, then try again."
 
 Hermes does not change the model, the settings or the chat while it is writing a reply. Press **Stop** (or wait for the reply to finish) and try again.

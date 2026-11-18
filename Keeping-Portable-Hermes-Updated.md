@@ -85,6 +85,8 @@ If you want the update, ask:
 - If the Python packages cannot all be put back (for example a file is in use), the update tells you, and running `UPDATE.bat` again finishes the job.
 - If you edited a file that an update would replace, the update copies your version to a dated folder under `.portable\kept\` first.
 
+If the checks refuse a new core, the updater says so and asks you to report it at [Issues](https://github.com/aivrar/portable-hermes-agent/issues). Nothing is lost: your install keeps working on the core it had. Since v1.6.4 the checks include a full chat life cycle (create, read back, reopen, delete) in a throwaway folder.
+
 ### Restart after a core update
 
 Restart Hermes (close and reopen the GUI or CLI) after a core update. The running Python process already loaded the old code, so a restart is what activates the new one.
