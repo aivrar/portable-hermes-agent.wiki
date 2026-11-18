@@ -85,6 +85,9 @@ Hermes needs a connection to an AI model to function. You have two paths:
 OpenRouter is a service that gives you access to dozens of AI models through a single API key. Many models are completely free.
 
 1. The **API Setup Wizard** will open automatically on first launch
+
+   ![The API Key Setup Wizard](images/api-setup.png)
+
    - If it doesn't, go to **File > API Key Setup**
 2. Click the **OpenRouter** row
 3. Click **"Get Key"** — this opens the OpenRouter website in your browser

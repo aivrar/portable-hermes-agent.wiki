@@ -1,5 +1,7 @@
 ## Part 3: The Interface in Detail
 
+![The main window: sessions in the sidebar, a chat with a tool call on the right](images/main-chat.png)
+
 ### The Chat Area
 
 This is the main workspace. You type messages at the bottom and Hermes responds above.

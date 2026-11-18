@@ -16,6 +16,8 @@ LM Studio is a free application that lets you run AI models directly on your com
 
 Open via **Tools > LM Studio** in the menu bar. The panel shows:
 
+![The LM Studio panel](images/lm-studio.png)
+
 - **Status indicator** — green dot = LM Studio is running
 - **Model browser** — list of all downloaded models
 - **GPU selector** — choose where the model is loaded (see [Where the model is loaded](#where-the-model-is-loaded-gpu-choices))
@@ -61,6 +63,8 @@ Context length also uses VRAM. Higher context = more VRAM used.
 ### Where the model is loaded (GPU choices)
 
 The GPU box in the LM Studio panel and in the sidebar offers the same choices (v1.6.2 and newer):
+
+![The GPU choices in the LM Studio panel](images/gpu-choices.png)
 
 | Choice | What happens |
 |--------|--------------|

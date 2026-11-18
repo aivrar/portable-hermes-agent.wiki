@@ -2,6 +2,8 @@
 
 Hermes can interact with your computer, but you control exactly how much access it has. The permission system has five categories, each with five levels.
 
+![The Permissions panel](images/permissions.png)
+
 ### How to Access
 
 Go to **Tools > Permissions** to open the permission panel.

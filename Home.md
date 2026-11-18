@@ -2,6 +2,8 @@
 
 Welcome to the Portable Hermes Agent wiki! This is a comprehensive guide to getting started and using every feature.
 
+![Portable Hermes Agent in six pictures](images/hero.gif)
+
 ## Quick Links
 
 - [[Getting Started]] — First launch, API key setup, choosing a model

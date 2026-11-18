@@ -2,6 +2,8 @@
 
 Hermes supports three powerful extension modules that add local AI generation capabilities. Each extension is a separate server that runs alongside Hermes.
 
+![The Extensions manager](images/extensions.png)
+
 ### How Extensions Work
 
 Each extension is:
