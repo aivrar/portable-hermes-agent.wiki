@@ -19,7 +19,7 @@ Open via **Tools > LM Studio** in the menu bar. The panel shows:
 ![The LM Studio panel](images/lm-studio.png)
 
 - **Status indicator** — green dot = LM Studio is running
-- **Model browser** — list of all downloaded models
+- **Model browser** — list of all downloaded models. A model you have in several quality variants appears once per variant, with the variant in brackets, for example `[Q4_K_M]` or `[Q8_0]` (v1.6.3 and newer); Load uses the row you select
 - **GPU selector** — choose where the model is loaded (see [Where the model is loaded](#where-the-model-is-loaded-gpu-choices))
 - **Context length slider** — how much text the model can remember (64,000 tokens or more; Hermes cannot chat with less)
 - **Load/Unload buttons** — manage what's in GPU memory
