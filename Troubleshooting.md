@@ -39,6 +39,18 @@ That is normal on a shaky connection; let it continue. A partly downloaded file 
 
 If it ends with "gave up after 4 attempts" and an error such as "Failed to download Python. Check your internet connection." or "Could not download Tkinter.", nothing is broken: check your internet connection, proxy or firewall, then run `START.bat` (or `UPDATE.bat`) again. It continues from where it stopped. In v1.5.0 and older a single dropped connection ends setup with the same error; running it again is the fix there too.
 
+### Text is too large or buttons have no labels
+
+This happened in v1.6.0 and older when Windows display scaling was above 100% (Settings > System > Display > Scale). It is fixed in v1.6.1: close Hermes and run `UPDATE.bat`.
+
+### A model loaded in the LM Studio panel is called "hermes-" and a number
+
+Versions before v1.6.1 gave a model loaded from the panel that kind of name. Update to v1.6.1 or newer, then load the model again from the panel: it keeps its real name.
+
+### The console shows a warning about SQLite and a "WAL-reset" bug
+
+When you start Hermes from `hermes.bat`, the Hermes core may print a line that says the linked SQLite "is vulnerable to the WAL-reset corruption bug" and suggests `hermes update`. The SQLite library is part of the portable Python, which Portable Hermes takes unchanged from python.org, so `hermes update` (or `UPDATE.bat`) does not change it. The core already works around the problem for new databases by not using the affected mode, and Hermes works normally. The warning will go away when a Python release with a newer SQLite is adopted. Keeping a backup of your Hermes home (normally `%USERPROFILE%\.hermes`) is good practice in any case.
+
 ### Hermes says an update or Python upgrade was interrupted
 
 If a window was closed or the PC lost power during an update, Hermes settles it the next time you start, before Hermes itself runs. What you may see:
