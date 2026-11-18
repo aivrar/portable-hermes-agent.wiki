@@ -47,6 +47,16 @@ This happened in v1.6.0 and older when Windows display scaling was above 100% (S
 
 Versions before v1.6.1 gave a model loaded from the panel that kind of name. Update to v1.6.1 or newer, then load the model again from the panel: it keeps its real name.
 
+### "context window of 32,768 tokens, which is below the minimum 64,000"
+
+Hermes needs a model loaded with at least 64,000 tokens of context. Up to v1.6.1 the sidebar loaded local models with 32,768, so a model picked there could not chat. Update to v1.6.2 or newer (`UPDATE.bat`), then pick the model again. On an older version, load the model from **Tools > LM Studio** instead; that panel uses 65,536.
+
+If you loaded the model in LM Studio itself, reload it there with a context length of 64,000 or more.
+
+### "A reply is still running. Press Stop first, then try again."
+
+Hermes does not change the model, the settings or the chat while it is writing a reply. Press **Stop** (or wait for the reply to finish) and try again.
+
 ### The console shows a warning about SQLite and a "WAL-reset" bug
 
 When you start Hermes from `hermes.bat`, the Hermes core may print a line that says the linked SQLite "is vulnerable to the WAL-reset corruption bug" and suggests `hermes update`. The SQLite library is part of the portable Python, which Portable Hermes takes unchanged from python.org, so `hermes update` (or `UPDATE.bat`) does not change it. The core already works around the problem for new databases by not using the affected mode, and Hermes works normally. The warning will go away when a Python release with a newer SQLite is adopted. Keeping a backup of your Hermes home (normally `%USERPROFILE%\.hermes`) is good practice in any case.

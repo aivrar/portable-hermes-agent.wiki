@@ -18,8 +18,8 @@ Open via **Tools > LM Studio** in the menu bar. The panel shows:
 
 - **Status indicator** — green dot = LM Studio is running
 - **Model browser** — list of all downloaded models
-- **GPU selector** — choose which GPU to load the model on
-- **Context length slider** — how much text the model can remember (512 to 131,072 tokens)
+- **GPU selector** — choose where the model is loaded (see [Where the model is loaded](#where-the-model-is-loaded-gpu-choices))
+- **Context length slider** — how much text the model can remember (64,000 tokens or more; Hermes cannot chat with less)
 - **Load/Unload buttons** — manage what's in GPU memory
 - **Use for Chat** — switch Hermes to use this model
 
@@ -34,7 +34,7 @@ Open via **Tools > LM Studio** in the menu bar. The panel shows:
 4. **Wait for status** — the green dot should appear showing LM Studio is connected
 5. **Select your model** from the model browser list
 6. **Choose your GPU** — if you have multiple GPUs, pick the one with more VRAM
-7. **Set context length** — start with 4096 (uses less memory) or 8192 (remembers more)
+7. **Leave the context length at its default (65,536)** — Hermes needs at least 64,000 tokens to chat with a model. Raise it only if the model supports more and you have the memory
 8. **Click Load** — the model loads into your GPU memory
 9. **Click Use for Chat** — Hermes switches to using this model
 10. **Start chatting!** — your messages now go to the local model
@@ -58,11 +58,26 @@ Context length also uses VRAM. Higher context = more VRAM used.
 - Qwen 2.5 14B Q4 = ~9 GB + ~1 GB for context = fits tightly
 - Llama 3.1 70B = too large, won't fit
 
-### GPU Isolation (Multi-GPU Systems)
+### Where the model is loaded (GPU choices)
 
-If you have multiple GPUs, Hermes loads models on a single GPU to prevent "model splitting" — where a model is spread across GPUs, which hurts performance.
+The GPU box in the LM Studio panel and in the sidebar offers the same choices (v1.6.2 and newer):
 
-When you select a GPU in the LM Studio panel or use the `lm_studio_load` tool, Hermes automatically disables all other GPUs for that load to force single-GPU loading.
+| Choice | What happens |
+|--------|--------------|
+| **GPU 0 / GPU 1 / ...** | The whole model goes on that one card; the other cards are switched off for this load. Fastest when the model fits on one card. |
+| **All GPUs (largest first)** | One model is split across all cards: the largest card is filled first and the rest goes to the next. Use this for a model that is too big for one card. Loading takes longer and replies are slower than on a single card. |
+| **Auto (LM Studio decides)** | Hermes sends no GPU setting; LM Studio uses its own settings. |
+| **CPU (model in RAM)** | The model runs from normal memory. LM Studio still keeps a small part on a GPU (about 0.6 GB for a text model, about 3 GB for a vision model). Slow; meant for small models. |
+
+The cards are listed in the order Windows reports them. LM Studio often numbers them differently; Hermes matches the two lists itself, so the card you pick is the card that is used. If it cannot check that with LM Studio, the panel says the GPU could not be confirmed.
+
+In chat you can ask for the same thing in words, for example "load Qwen 35B across both GPUs".
+
+### One thing at a time
+
+While Hermes is writing a reply, anything that would change the model or the chat underneath it is refused with **"A reply is still running. Press Stop first, then try again."** This covers New Chat, opening another session, changing the model, Settings, Permissions, the API key wizard, and Load / Unload in the panel. Press **Stop**, then try again.
+
+While a model is loading you cannot send a message (**"A model is loading. Wait for it to finish."**). What you typed stays in the box.
 
 ### LM Studio Tools (Available in Chat)
 
@@ -104,13 +119,14 @@ Or use **File > Settings** to change the model and provider manually.
 
 **"Model won't load — out of memory":**
 - Try a smaller quantization (Q4 instead of Q8)
-- Reduce context length (4096 instead of 8192)
+- Use a smaller model. The context length cannot go below 64,000 tokens, so it is not the place to save memory
+- With more than one GPU, choose **All GPUs (largest first)**
 - Close other GPU-intensive applications
 - Check GPU memory with the `gpu_info` tool
 
 **"Responses are very slow":**
-- Reduce context length (smaller = faster)
 - Use a smaller model
+- Load it on a single GPU if it fits; a model split across cards or run from RAM is slower
 - Make sure no other models are loaded (check with `lm_studio_status`)
 
 **"Model gives bad/random responses":**
