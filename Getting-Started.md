@@ -122,6 +122,8 @@ If you want the most capable models (small cost per message):
 
 You can change your model anytime in **File > Settings > Model** tab.
 
+> **Have a ChatGPT or Grok subscription?** You can use it instead of an API key: see [Accounts](Accounts) (v1.6.6 and newer).
+
 #### Path B: Local AI via LM Studio (Private — needs NVIDIA GPU)
 
 LM Studio lets you run AI models entirely on your own computer. Nothing is sent to the internet. This is ideal if you care about privacy or want to experiment with open-source models.

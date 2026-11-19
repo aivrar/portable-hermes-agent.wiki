@@ -10,6 +10,7 @@ Welcome to the Portable Hermes Agent wiki! This is a comprehensive guide to gett
 - [[Keeping Portable Hermes Updated]] — The two independent updaters, when to use them, and when to restart
 - [[The Interface]] — Chat area, sidebar, menus, keyboard shortcuts
 - [[Permissions]] — Control what Hermes can do on your computer
+- [[Accounts]] — Chat through your ChatGPT or Grok subscription, no API key
 - [[LM Studio Guide]] — Running AI models locally on your GPU
 - [[Custom OpenAI Endpoint]] — Connecting vLLM, Ollama, or any OpenAI-compatible server
 - [[Extensions Overview]] — TTS, Music, and ComfyUI modules
